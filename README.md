@@ -43,6 +43,22 @@
 2. Выбрать "BIN → BSL: Извлечь из папки"
 3. Все .bin файлы в папке и подпапках будут обработаны
 
+### Извлечение из командной строки Windows
+
+Скачайте [BinToBsl.ps1](BinToBsl.ps1) и запустите его во встроенном Windows PowerShell 5.1. VS Code, Node.js и дополнительные модули устанавливать не нужно.
+
+```powershell
+# Один файл
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\BinToBsl.ps1 -Path "C:\Выгрузка\Form.bin"
+
+# Все .bin в папке и подпапках
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\BinToBsl.ps1 -Path "C:\Выгрузка"
+```
+
+Рядом с `Form.bin` появится `Form\Form.bsl` в UTF-8. Для замены существующего файла добавьте `-Force`. При пакетном запуске скрипт продолжает обработку после ошибки в отдельном файле и возвращает код `1`, если хотя бы один файл не удалось обработать.
+
+Если PowerShell блокирует скачанный из этого репозитория скрипт, снимите метку загрузки командой `Unblock-File -LiteralPath .\BinToBsl.ps1` и повторите запуск.
+
 ## Структура файлов
 
 ```
